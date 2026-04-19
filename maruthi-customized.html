@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Maruthi Customized – 100% Handmade Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Abril+Fatface&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #faf6f0;
+    --warm-white: #fff9f2;
+    --deep-red: #8b1a1a;
+    --burgundy: #6b1414;
+    --gold: #c9962a;
+    --gold-light: #e8c56b;
+    --charcoal: #1e1714;
+    --warm-gray: #8a7d75;
+    --blush: #f2ddd5;
+    --text: #2c1f1a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(250,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(139,26,26,0.12);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--deep-red);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Abril Fatface', serif;
+    color: var(--gold-light); font-size: 18px; font-weight: bold;
+  }
+  .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--deep-red); line-height: 1.1; }
+  .nav-logo-sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-gray); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 13px; letter-spacing: 0.5px; color: var(--charcoal); font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--deep-red); }
+  .nav-cta {
+    background: var(--deep-red); color: #fff;
+    border: none; padding: 10px 24px; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--burgundy); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 76px;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 64px 80px 80px;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blush); color: var(--deep-red);
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 40px; font-weight: 500;
+    margin-bottom: 32px; width: fit-content;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-tag::before { content: '✦'; font-size: 10px; }
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5.5vw, 74px);
+    font-weight: 900; line-height: 1.05;
+    color: var(--charcoal);
+    margin-bottom: 24px;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero-h1 em { color: var(--deep-red); font-style: italic; }
+  .hero-p {
+    font-size: 16px; color: var(--warm-gray); line-height: 1.7;
+    max-width: 440px; margin-bottom: 40px;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .btn-primary {
+    background: var(--deep-red); color: #fff;
+    padding: 14px 32px; border-radius: 2px;
+    text-decoration: none; font-size: 13px; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(139,26,26,0.25);
+  }
+  .btn-primary:hover { background: var(--burgundy); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(139,26,26,0.35); }
+  .btn-outline {
+    border: 1.5px solid var(--deep-red); color: var(--deep-red);
+    padding: 14px 32px; border-radius: 2px;
+    text-decoration: none; font-size: 13px; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    transition: background .2s, color .2s, transform .15s;
+  }
+  .btn-outline:hover { background: var(--deep-red); color: #fff; transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 56px;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--deep-red); }
+  .stat-label { font-size: 11px; color: var(--warm-gray); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+  .hero-right {
+    position: relative; background: var(--charcoal);
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(139,26,26,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(201,150,42,0.15) 0%, transparent 50%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.015) 20px, rgba(255,255,255,0.015) 21px);
+  }
+  .hero-collage {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px 40px;
+  }
+  .hero-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%; max-width: 460px;
+    animation: fadeIn 1s .3s ease both;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 16px 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    transition: transform .3s, background .3s;
+    cursor: default;
+  }
+  .hero-card:hover { transform: translateY(-4px) scale(1.03); background: rgba(255,255,255,0.12); }
+  .hero-card.span-2 { grid-column: span 2; }
+  .hero-card.featured {
+    grid-row: span 2;
+    background: rgba(139,26,26,0.4);
+    border-color: rgba(201,150,42,0.3);
+  }
+  .hero-card-emoji { font-size: 28px; margin-bottom: 8px; }
+  .hero-card-name { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.7); line-height: 1.3; }
+  .hero-card-price { font-size: 12px; color: var(--gold-light); font-weight: 600; margin-top: 4px; }
+  .hero-brand-tag {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    background: rgba(201,150,42,0.15); border: 1px solid rgba(201,150,42,0.3);
+    color: var(--gold-light); font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; padding: 8px 20px; border-radius: 40px;
+    white-space: nowrap;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    background: var(--deep-red); overflow: hidden;
+    padding: 14px 0; display: flex;
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 0 28px;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.9); font-weight: 500;
+  }
+  .marquee-item::after { content: '✦'; color: var(--gold-light); font-size: 8px; }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 80px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--deep-red); font-weight: 500; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content: ''; width: 28px; height: 1.5px; background: var(--deep-red); display: block; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 46px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--charcoal);
+  }
+  .section-title em { color: var(--deep-red); font-style: italic; }
+
+  /* ── PRODUCTS ── */
+  #products { background: var(--warm-white); }
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 56px;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    background: #fff;
+    border: 1px solid rgba(139,26,26,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+  .product-img {
+    height: 200px;
+    background: var(--blush);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; position: relative; overflow: hidden;
+  }
+  .product-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+  }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--deep-red); color: #fff;
+    font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 2px;
+  }
+  .product-body { padding: 20px 22px 24px; }
+  .product-cat { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 6px; }
+  .product-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--charcoal); margin-bottom: 8px; line-height: 1.3; }
+  .product-desc { font-size: 12px; color: var(--warm-gray); line-height: 1.6; margin-bottom: 16px; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-size: 18px; font-weight: 700; color: var(--deep-red); font-family: 'Playfair Display', serif; }
+  .product-price .was { font-size: 12px; text-decoration: line-through; color: var(--warm-gray); font-family: 'DM Sans', sans-serif; font-weight: 400; margin-right: 4px; }
+  .product-btn {
+    background: var(--charcoal); color: #fff;
+    border: none; padding: 8px 16px; border-radius: 2px;
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: background .2s;
+  }
+  .product-btn:hover { background: var(--deep-red); }
+
+  /* CATEGORY TABS */
+  .cat-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px;
+  }
+  .cat-tab {
+    padding: 8px 20px; border-radius: 40px; font-size: 12px;
+    letter-spacing: 0.5px; cursor: pointer; transition: all .2s;
+    border: 1.5px solid rgba(139,26,26,0.2); background: transparent;
+    color: var(--text); font-family: 'DM Sans', sans-serif;
+  }
+  .cat-tab.active { background: var(--deep-red); color: #fff; border-color: var(--deep-red); }
+  .cat-tab:hover:not(.active) { border-color: var(--deep-red); color: var(--deep-red); }
+
+  /* ── WHY US ── */
+  #why { background: var(--charcoal); color: #fff; }
+  #why .section-label { color: var(--gold-light); }
+  #why .section-label::before { background: var(--gold-light); }
+  #why .section-title { color: #fff; }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    margin-top: 64px;
+  }
+  .why-left { display: flex; flex-direction: column; gap: 32px; }
+  .why-item { display: flex; gap: 20px; }
+  .why-num {
+    font-family: 'Abril Fatface', serif;
+    font-size: 36px; color: rgba(201,150,42,0.3);
+    line-height: 1; min-width: 44px;
+  }
+  .why-item-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .why-item-text { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+  .why-right {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    align-content: start;
+  }
+  .why-stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px; padding: 28px 24px;
+    transition: background .3s;
+  }
+  .why-stat-card:hover { background: rgba(139,26,26,0.2); }
+  .why-stat-card.gold { border-color: rgba(201,150,42,0.3); background: rgba(201,150,42,0.07); }
+  .why-stat-big { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 900; color: var(--gold-light); line-height: 1; }
+  .why-stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 6px; letter-spacing: 0.5px; }
+
+  /* ── PROCESS ── */
+  #process { background: var(--cream); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 64px; position: relative;
+  }
+  .process-steps::before {
+    content: ''; position: absolute;
+    top: 36px; left: 10%; right: 10%;
+    height: 1px; background: rgba(139,26,26,0.15);
+    z-index: 0;
+  }
+  .step { text-align: center; padding: 0 24px; position: relative; z-index: 1; }
+  .step-circle {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: #fff; border: 2px solid rgba(139,26,26,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px; font-size: 28px;
+    transition: border-color .3s, background .3s, transform .3s;
+  }
+  .step:hover .step-circle { border-color: var(--deep-red); background: var(--blush); transform: scale(1.1); }
+  .step-num {
+    position: absolute; top: -4px; right: calc(50% - 44px);
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--deep-red); color: #fff;
+    font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--charcoal); margin-bottom: 10px; }
+  .step-text { font-size: 13px; color: var(--warm-gray); line-height: 1.6; }
+
+  /* ── TESTIMONIALS ── */
+  #reviews { background: var(--warm-white); }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 56px;
+  }
+  .review-card {
+    background: #fff; border: 1px solid rgba(139,26,26,0.08);
+    border-radius: 4px; padding: 32px 28px;
+    position: relative; transition: transform .3s, box-shadow .3s;
+  }
+  .review-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .review-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 80px; line-height: 0.8;
+    color: var(--blush); position: absolute;
+    top: 20px; left: 20px;
+  }
+  .review-stars { color: var(--gold); font-size: 14px; margin-bottom: 16px; }
+  .review-text { font-size: 14px; line-height: 1.75; color: var(--charcoal); margin-bottom: 20px; position: relative; z-index: 1; }
+  .review-author { font-weight: 600; font-size: 13px; color: var(--deep-red); }
+  .review-location { font-size: 11px; color: var(--warm-gray); margin-top: 2px; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--deep-red);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center; color: #fff;
+  }
+  #contact .section-label { color: var(--gold-light); }
+  #contact .section-label::before { background: var(--gold-light); }
+  #contact .section-title { color: #fff; margin-bottom: 32px; }
+  .contact-info-list { display: flex; flex-direction: column; gap: 20px; }
+  .contact-info-item { display: flex; align-items: flex-start; gap: 14px; }
+  .contact-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .contact-info-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+  .contact-info-value { font-size: 15px; color: #fff; font-weight: 500; }
+  .contact-social { display: flex; gap: 12px; margin-top: 32px; }
+  .social-btn {
+    padding: 10px 20px; border-radius: 40px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: transparent; color: #fff;
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: background .2s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .social-btn:hover { background: rgba(255,255,255,0.1); }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .form-group input,
+  .form-group textarea {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff; border-radius: 2px;
+    padding: 12px 16px; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; transition: border .2s, background .2s;
+    resize: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold-light);
+    background: rgba(255,255,255,0.12);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit {
+    background: var(--gold); color: var(--charcoal);
+    border: none; padding: 14px 32px; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; transition: background .2s, transform .15s;
+    margin-top: 8px; align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); color: rgba(255,255,255,0.6);
+    padding: 56px 80px 32px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+  .footer-brand-name { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .footer-brand-sub { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px; }
+  .footer-brand-text { font-size: 13px; line-height: 1.7; }
+  .footer-col-title { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 13px; transition: color .2s; }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px;
+  }
+  .footer-bottom a { color: var(--gold-light); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 28px; }
+    .hero-right { height: 360px; }
+    section { padding: 72px 28px; }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .why-grid { grid-template-columns: 1fr; gap: 48px; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .process-steps::before { display: none; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; padding: 72px 28px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">M</div>
+    <div>
+      <div class="nav-logo-text">Maruthi Customized</div>
+      <div class="nav-logo-sub">100% Handmade</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#products" class="nav-cta">Shop Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Jai Maruthi Studio, Karnataka</div>
+    <h1 class="hero-h1">Gifts Made with <em>Love & Thread</em></h1>
+    <p class="hero-p">Every piece handcrafted with care — from custom chocolate wraps and photo frames to string art portraits and memory bouquets. Because your special moments deserve something truly unique.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Explore Collection</a>
+      <a href="#contact" class="btn-outline">Custom Order</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Orders Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Unique Products</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Handmade</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-pattern"></div>
+    <div class="hero-collage">
+      <div class="hero-card-grid">
+        <div class="hero-card featured">
+          <div class="hero-card-emoji">🎨</div>
+          <div class="hero-card-name">String Art Portrait</div>
+          <div class="hero-card-price">From ₹4,599</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-emoji">🍫</div>
+          <div class="hero-card-name">Chocolate Wrap</div>
+          <div class="hero-card-price">₹220+</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-emoji">🖼️</div>
+          <div class="hero-card-name">Photo Frame</div>
+          <div class="hero-card-price">₹159+</div>
+        </div>
+        <div class="hero-card span-2">
+          <div class="hero-card-emoji">🌸</div>
+          <div class="hero-card-name">Polaroid Bouquet — Custom Memory Gift</div>
+          <div class="hero-card-price">₹499+</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-emoji">📅</div>
+          <div class="hero-card-name">Photo Calendar</div>
+          <div class="hero-card-price">₹299+</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-emoji">🧵</div>
+          <div class="hero-card-name">Name String Art</div>
+          <div class="hero-card-price">₹199+</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-emoji">🎁</div>
+          <div class="hero-card-name">Gift Kit</div>
+          <div class="hero-card-price">₹999+</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-emoji">📰</div>
+          <div class="hero-card-name">Birthday Newspaper</div>
+          <div class="hero-card-price">₹350+</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-brand-tag">✦ @maruthi_customized ✦ All Over India Delivery</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">100% Handmade</span>
+    <span class="marquee-item">Custom Photo Frames</span>
+    <span class="marquee-item">Chocolate Wraps</span>
+    <span class="marquee-item">String Art</span>
+    <span class="marquee-item">Polaroid Prints</span>
+    <span class="marquee-item">Birthday Gifts</span>
+    <span class="marquice-item">All India Delivery</span>
+    <span class="marquee-item">Bulk Orders Welcome</span>
+    <span class="marquee-item">24-Hour Response</span>
+    <span class="marquee-item">100% Handmade</span>
+    <span class="marquee-item">Custom Photo Frames</span>
+    <span class="marquee-item">Chocolate Wraps</span>
+    <span class="marquee-item">String Art</span>
+    <span class="marquee-item">Polaroid Prints</span>
+    <span class="marquee-item">Birthday Gifts</span>
+    <span class="marquee-item">All India Delivery</span>
+    <span class="marquee-item">Bulk Orders Welcome</span>
+    <span class="marquee-item">24-Hour Response</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-label reveal">Our Collection</div>
+      <h2 class="section-title reveal reveal-delay-1">Handcrafted for Every <em>Occasion</em></h2>
+    </div>
+    <a href="#contact" class="btn-outline reveal">Request Custom Order →</a>
+  </div>
+  <div class="cat-tabs reveal">
+    <button class="cat-tab active" onclick="filterCat(this,'all')">All Products</button>
+    <button class="cat-tab" onclick="filterCat(this,'chocolate')">Chocolates</button>
+    <button class="cat-tab" onclick="filterCat(this,'frame')">Photo Frames</button>
+    <button class="cat-tab" onclick="filterCat(this,'string')">String Art</button>
+    <button class="cat-tab" onclick="filterCat(this,'print')">Prints & Cards</button>
+    <button class="cat-tab" onclick="filterCat(this,'gift')">Gift Combos</button>
+  </div>
+  <div class="products-grid" id="product-grid">
+
+    <div class="product-card reveal" data-cat="chocolate">
+      <div class="product-img" style="background:#f5e6d8;">🍫
+        <div class="product-badge">Bestseller</div>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Chocolate Wraps</div>
+        <div class="product-name">Mini Customized Chocolate — Birthday Special</div>
+        <div class="product-desc">Handmade custom wrapper on Coffee Bite chocolate. Min. 100 pcs. Perfect for birthday distributions.</div>
+        <div class="product-footer">
+          <div class="product-price">₹500 <span style="font-size:11px;color:#888">+shipping</span></div>
+          <button class="product-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-1" data-cat="chocolate">
+      <div class="product-img" style="background:#fde8d8;">🎁</div>
+      <div class="product-body">
+        <div class="product-cat">Chocolate Wraps</div>
+        <div class="product-name">"Break in Fours" — KitKat Customized Wrap</div>
+        <div class="product-desc">Custom outer wrapper on KitKat 40/-. Min. 4 pcs. Premium glossy/matte print sheet.</div>
+        <div class="product-footer">
+          <div class="product-price">₹220 <span style="font-size:11px;color:#888">+shipping</span></div>
+          <button class="product-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-2" data-cat="frame">
+      <div class="product-img" style="background:#ede0d8;">🖼️
+        <div class="product-badge">Premium</div>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Photo Frames</div>
+        <div class="product-name">Premium 3D Box Photo Frame (8×12)</div>
+        <div class="product-desc">3-layer design creates a stunning realistic 3D effect. Fibre glass frame, premium photo print with depth effect.</div>
+        <div class="product-footer">
+          <div class="product-price">₹2,399 <span style="font-size:11px;color:#888">+shipping</span></div>
+          <button class="product-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="frame">
+      <div class="product-img" style="background:#e8ddd8;">🌟</div>
+      <div class="product-body">
+        <div class="product-cat">Photo Frames</div>
+        <div class="product-name">3D Miniature Memory Frame — Birthday Edition</div>
+        <div class="product-desc">A tiny 3D room setup with 12–15 photos, mini birthday table, wish board, doodles & optional LED lighting.</div>
+        <div class="product-footer">
+          <div class="product-price">₹2,999 <span style="font-size:11px;color:#888">+shipping</span></div>
+          <button class="product-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-1" data-cat="string">
+      <div class="product-img" style="background:#e8e0d8;">🧵
+        <div class="product-badge">Handmade</div>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">String Art</div>
+        <div class="product-name">String Art Portrait: Threads of Identity</div>
+        <div class="product-desc">Intricate string art portrait using nails and colored threads. Each piece unique and handcrafted with love.</div>
+        <div class="product-footer">
+          <div class="product-price"><span class="was">₹6,999</span>₹4,599</div>
+          <button class="product-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-2" data-cat="string">
+      <div class="product-img" style="background:#dde0e8;">🔤</div>
+      <div class="product-body">
+        <div class="product-cat">String Art</div>
+        <div class="product-name">Mini String Art Name Plate</div>
+        <div class="product-desc">DoodleWeave name board with vibrant threads & cute doodles. Perfect for room décor or gifting. Up to 6 letters.</div>
+        <div class="product-footer">
+          <div class="product-price">₹199 <span style="font-size:11px;color:#888">+shipping</span></div>
+          <button class="product-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="print">
+      <div class="product-img" style="background:#f0e8d8;">📸</div>
+      <div class="product-body">
+        <div class="product-cat">Prints</div>
+        <div class="product-name">Polaroid Memory Photo Bouquet</div>
+        <div class="product-desc">12 polaroid-style photos in bouquet arrangement. Waterproof, premium quality. Available in Mini, Medium & Large.</div>
+        <div class="product-footer">
+          <div class="product-price">₹499 <span style="font-size:11px;color:#888">+shipping</span></div>
+          <button class="product-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-1" data-cat="print">
+      <div class="product-img" style="background:#ead8e8;">📰</div>
+      <div class="product-body">
+        <div class="product-cat">Cards & Prints</div>
+        <div class="product-name">Birthday Special Newspaper — Personalized</div>
+        <div class="product-desc">Real newspaper-style layout with your photos, horoscope, Spotify highlight, birthday wishes & more. Modern/vintage styles.</div>
+        <div class="product-footer">
+          <div class="product-price">₹350 <span style="font-size:11px;color:#888">+shipping</span></div>
+          <button class="product-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-2" data-cat="gift">
+      <div class="product-img" style="background:#d8e8e0;">🎒
+        <div class="product-badge">Combo</div>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Gift Combos</div>
+        <div class="product-name">Kids Birthday Return Gift Kit — School Combo</div>
+        <div class="product-desc">Birthday card + personalised chocolates + pencil, scale, eraser, sharpener. All neatly packed in secure cover. Min. 30 pcs.</div>
+        <div class="product-footer">
+          <div class="product-price">₹1,770 <span style="font-size:11px;color:#888">+shipping</span></div>
+          <button class="product-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-label reveal">Why Choose Us</div>
+  <h2 class="section-title reveal reveal-delay-1">Where Every Detail <em>Matters</em></h2>
+  <div class="why-grid">
+    <div class="why-left">
+      <div class="why-item reveal">
+        <div class="why-num">01</div>
+        <div>
+          <div class="why-item-title">100% Handmade with Love</div>
+          <div class="why-item-text">Every product is crafted by hand from Jai Maruthi Studio, Karnataka. No two pieces are exactly alike — each carries the warmth of personal creation.</div>
+        </div>
+      </div>
+      <div class="why-item reveal reveal-delay-1">
+        <div class="why-num">02</div>
+        <div>
+          <div class="why-item-title">We Work After Your Approval</div>
+          <div class="why-item-text">We proceed with printing only after you give final approval of the design. Your satisfaction is our priority — always.</div>
+        </div>
+      </div>
+      <div class="why-item reveal reveal-delay-2">
+        <div class="why-num">03</div>
+        <div>
+          <div class="why-item-title">All India Delivery & Bulk Orders</div>
+          <div class="why-item-text">We deliver across India with 3–6 working days shipping. Bulk orders are always welcome for schools, events, and businesses.</div>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-num">04</div>
+        <div>
+          <div class="why-item-title">24-Hour Customer Support</div>
+          <div class="why-item-text">Our team is here for you 24/7 — reach us on WhatsApp, Instagram, or email. We guarantee a response within 24 hours.</div>
+        </div>
+      </div>
+    </div>
+    <div class="why-right reveal">
+      <div class="why-stat-card gold">
+        <div class="why-stat-big">24h</div>
+        <div class="why-stat-label">Response Guaranteed</div>
+      </div>
+      <div class="why-stat-card">
+        <div class="why-stat-big">30+</div>
+        <div class="why-stat-label">Unique Products</div>
+      </div>
+      <div class="why-stat-card">
+        <div class="why-stat-big">1–2</div>
+        <div class="why-stat-label">Working Days Processing</div>
+      </div>
+      <div class="why-stat-card gold">
+        <div class="why-stat-big">100%</div>
+        <div class="why-stat-label">Custom & Handmade</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div style="text-align:center;">
+    <div class="section-label reveal" style="justify-content:center;">How It Works</div>
+    <h2 class="section-title reveal reveal-delay-1">Simple Steps to Your <em>Perfect Gift</em></h2>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-circle">📦<div class="step-num">1</div></div>
+      <div class="step-title">Place Your Order</div>
+      <div class="step-text">Browse our collection and select the product that fits your occasion. Add customization details.</div>
+    </div>
+    <div class="step reveal reveal-delay-1">
+      <div class="step-circle">📸<div class="step-num">2</div></div>
+      <div class="step-title">Share Your Photos</div>
+      <div class="step-text">Send us your clear photos and design inputs via WhatsApp or email after order confirmation.</div>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-circle">✅<div class="step-num">3</div></div>
+      <div class="step-title">Give Approval</div>
+      <div class="step-text">We share a design preview. We only proceed after you give your final approval.</div>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-circle">🚚<div class="step-num">4</div></div>
+      <div class="step-title">Delivered to You</div>
+      <div class="step-text">Securely packed and shipped across India in 3–6 working days. Track via Order ID or AWB.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div style="text-align:center; margin-bottom: 0;">
+    <div class="section-label reveal" style="justify-content:center;">Customer Love</div>
+    <h2 class="section-title reveal reveal-delay-1">What Our Happy <em>Customers Say</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">The string art name plate for my daughter is absolutely stunning! Every thread is placed with such care. It's been on her wall for 6 months and still looks perfect.</div>
+      <div class="review-author">Priya Sharma</div>
+      <div class="review-location">Bangalore, Karnataka</div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Ordered 150 customized chocolate wraps for my son's birthday distribution at school. The quality was amazing and delivery was on time. The kids loved them!</div>
+      <div class="review-author">Ramesh Nair</div>
+      <div class="review-location">Hyderabad, Telangana</div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">The 3D memory frame for our anniversary was beyond expectations. The polaroid photos inside look gorgeous. My wife was in tears — in a good way!</div>
+      <div class="review-author">Arun Reddy</div>
+      <div class="review-location">Chennai, Tamil Nadu</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">We're Here for You <em>24/7</em></h2>
+    <p style="font-size:15px; color:rgba(255,255,255,0.65); margin-bottom: 40px; line-height:1.7; max-width: 400px;">
+      Have a question or need a custom order? Our team is always ready to assist you. We guarantee a response within 24 hours!
+    </p>
+    <div class="contact-info-list">
+      <div class="contact-info-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-info-label">Phone / WhatsApp</div>
+          <div class="contact-info-value">+91 - 9108247780</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-value">maruthi.customied@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-info-label">Studio Address</div>
+          <div class="contact-info-value">Jai Maruthi Studio, Car Street Rampura<br/>Molakamuru, Chiradurga, Karnataka – 577540</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-social">
+      <a href="#" class="social-btn">📸 Instagram</a>
+      <a href="#" class="social-btn">▶ YouTube</a>
+      <a href="#" class="social-btn">💬 WhatsApp</a>
+    </div>
+  </div>
+  <div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Priya Sharma" required/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>What are you looking for?</label>
+        <input type="text" placeholder="e.g. Custom chocolate wraps for 100 pcs birthday"/>
+      </div>
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea rows="4" placeholder="Tell us about your occasion, quantity, and any special requirements..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Message ✦</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Maruthi Customized</div>
+      <div class="footer-brand-sub">100% Handmade Products</div>
+      <div class="footer-brand-text">
+        Crafting love into every gift from our studio in Molakamuru, Karnataka. Every product is unique, personal, and made with heart.<br/><br/>
+        @maruthi_customized
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">About Us</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">My Account</div>
+      <ul class="footer-links">
+        <li><a href="#">Log In</a></li>
+        <li><a href="#">My Products</a></li>
+        <li><a href="#">Track Your Order</a></li>
+        <li><a href="#">Help Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Policies</div>
+      <ul class="footer-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Blogs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 Maruthi Customized. All rights reserved. Made with ♥ in Karnataka.</div>
+    <div>Cash on Delivery not available · <a href="#">All India Delivery</a> · Bulk Orders Welcome</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Category filter
+  function filterCat(btn, cat) {
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.style.display = show ? '' : 'none';
+    });
+  }
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#2d8a4e';
+    setTimeout(() => {
+      btn.textContent = 'Send Message ✦';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
